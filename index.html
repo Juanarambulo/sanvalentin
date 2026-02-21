@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>San Valentín</title>
+
+<style>
+body {
+    font-family: 'Arial', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+    position: relative;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: url("https://previews.123rf.com/images/mariatolk/mariatolk2305/mariatolk230500078/204214200-floral-seamless-horizontal-border-with-pink-tulips-isolated-on-white-background-panoramic-spring.jpg")
+                center / cover no-repeat;
+    filter: blur(6px);
+    opacity: 0.45;
+    z-index: -2;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, #ff9a9e, #fecfef);
+    opacity: 0.35;
+    z-index: -1;
+}
+
+.container {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    position: relative;
+    width: 420px;
+    min-height: 320px;  
+    animation: aparecer 1s ease;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1 {
+    color: #513a3a;
+    font-size: 2.2em;
+    margin-bottom: 40px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 1.2em;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* BOTÓN SÍ */
+#yes {
+    background: linear-gradient(45deg, #ff6b6b, #feca57);
+    color: white;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        box-shadow: 0 0 10px rgba(255, 107, 107, 0.6),
+                    0 0 20px rgba(254, 202, 87, 0.4);
+    }
+    to {
+        box-shadow: 0 0 20px rgba(255, 107, 107, 0.9),
+                    0 0 35px rgba(254, 202, 87, 0.7);
+    }
+}
+
+#no {
+    background: linear-gradient(45deg, #a8e6cf, #dcedc8);
+    color: #333;
+    position: relative;
+}
+
+button:hover {
+    transform: scale(1.15);
+}
+
+h1 {
+    position: relative;
+    z-index: 3;
+}
+
+.buttons {
+    position: relative;
+    z-index: 3;
+}
+
+.hearts-container {
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    overflow: hidden; 
+    z-index: 1;
+    pointer-events: none;
+}
+
+.heart-inside {
+    position: absolute;
+    opacity: 0.25; 
+    animation: floatInside linear infinite;
+}
+
+@keyframes floatInside {
+    0%   { transform: translateY(0) rotate(0deg); }
+    50%  { transform: translateY(-25px) rotate(12deg); }
+    100% { transform: translateY(0) rotate(0deg); }
+}
+
+.mensaje-final {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    animation: aparecerFinal 0.8s ease forwards;
+}
+
+.mensaje-final h1 {
+    margin-bottom: 20px; 
+}
+
+.gato-img {
+    width: 220px;
+    border-radius: 18px;
+    opacity: 0;
+    transform: scale(0.8);
+    animation: aparecerGato 0.8s 0.3s forwards ease;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+@keyframes aparecerFinal {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes aparecerGato {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.gato-img:hover {
+    transform: scale(1.05) rotate(-2deg);
+    transition: 0.3s ease;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="hearts-container" id="hearts"></div>
+
+    <h1>¿Quieres ser mi San Valentín?</h1>
+
+    <div class="buttons">
+        <button id="yes">Sí</button>
+        <button id="no">No</button>
+    </div>
+</div>
+
+<script>
+const heartsContainer = document.getElementById('hearts');
+const hearts = ['❤️','💖','💕','💗','💓','💞','💘'];
+
+for (let i = 0; i < 220; i++) {
+    const heart = document.createElement('div');
+    heart.className = 'heart-inside';
+    heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+
+    heart.style.left = Math.random() * 100 + '%';
+    heart.style.top = Math.random() * 100 + '%';
+    heart.style.fontSize = (Math.random() * 1.2 + 0.9) + 'em';
+    heart.style.animationDuration = (Math.random() * 4 + 6) + 's';
+    heart.style.animationDelay = Math.random() * 5 + 's';
+
+    heartsContainer.appendChild(heart);
+}
+
+let scale = 1;
+const yesButton = document.getElementById('yes');
+const noButton = document.getElementById('no');
+const container = document.querySelector('.container');
+
+noButton.addEventListener('mouseover', () => {
+    const containerRect = container.getBoundingClientRect();
+    const buttonRect = noButton.getBoundingClientRect();
+
+    const maxX = containerRect.width - buttonRect.width;
+    const maxY = containerRect.height - buttonRect.height;
+
+    noButton.style.position = "absolute";
+    noButton.style.left = Math.random() * maxX + "px";
+    noButton.style.top = Math.random() * maxY + "px";
+
+    scale += 0.1;
+    yesButton.style.transform = `scale(${scale})`;
+});
+
+yesButton.addEventListener('click', () => {
+    container.innerHTML = `
+        <div class="mensaje-final">
+            <h1>¡Sabía que dirías que sí! 💖🌷</h1>
+            <img src="https://i.pinimg.com/736x/cb/7c/c5/cb7cc507684a71616bb81cebc0971968.jpg" class="gato-img" alt="Gato con rosa">
+        </div>
+    `;
+});
+</script>
+
+</body>
+</html>
